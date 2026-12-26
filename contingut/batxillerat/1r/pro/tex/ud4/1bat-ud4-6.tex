@@ -88,14 +88,18 @@ màquina confirma el resultat.
 
 \begin{exresolt}[detectar un rang mal seleccionat]
 Un company volia la mitjana de $10$ dades (a \texttt{A2:A11}), però ha escrit
-\texttt{=MITJANA(A1:A11)} i li surt un valor estrany. Què ha passat?
+\texttt{=MITJANA(A2:A10)} i el resultat no coincideix amb el càlcul a mà. Què ha passat?
 \solucio
-Ha inclòs la cel·la \texttt{A1}, que conté el \textbf{títol} de la columna (un text,
-no un número), o bé una cel·la de més. En seleccionar el rang \textbf{cal començar a
-la primera dada} (\texttt{A2}), no a la capçalera. La fórmula correcta és
-\texttt{=MITJANA(A2:A11)}. \textbf{Lliçó:} sempre cal comprovar que el rang agafa
-\emph{totes} les dades i \emph{cap} cel·la de més (ni la capçalera).
-\resposta{Ha inclòs la capçalera \texttt{A1} al rang; el correcte és
+El rang s'acaba massa aviat: ha deixat fora la cel·la \texttt{A11}, que és
+l'\textbf{última dada}. El full de càlcul no avisa: fa la mitjana de $9$ dades i prou.
+La fórmula correcta és \texttt{=MITJANA(A2:A11)}. \textbf{Lliçó:} sempre cal comprovar
+que el rang agafa \emph{totes} les dades. Aquí, \texttt{=COMPTA(A2:A10)} dona $9$, i n'hi
+ha $10$.
+
+\textbf{I si el rang agafa el títol?} Si \texttt{A1} és un text, no passa res:
+\texttt{SUMA}, \texttt{MITJANA} i \texttt{COMPTA} se'l salten. Però si el títol és un
+nombre, com ara un any (\texttt{2026}), també hi entra, i el resultat surt malament.
+\resposta{Ha deixat fora l'última dada, \texttt{A11}; el correcte és
 \texttt{=MITJANA(A2:A11)}.}
 \end{exresolt}
 
@@ -158,12 +162,10 @@ perquè qui té més soltesa digital doni suport a qui en té menys.
   \item A mà: $\dfrac{60}{5}=12$. Coincideix amb el full de càlcul: correcte.
   \item Recompte: \texttt{=COMPTA(A2:A7)}$=6$ tardes. Mitjana:
         \texttt{=MITJANA(A2:A7)}$=\dfrac{278}{6}\approx 46,3$ visitants.
-  \item Si el rang és massa gran (\texttt{A2:A10}) però només hi ha dades fins a
-        \texttt{A6}, les cel·les buides no afecten la \emph{suma} (compten com a $0$),
-        però sí poden afectar segons la funció; el més segur és ajustar el rang. Si
-        inclous \texttt{A1} amb un títol (text), la \texttt{SUMA} l'ignora però una
-        \texttt{MITJANA} o un \texttt{COMPTA} poden donar un resultat equivocat:
-        \textbf{cal seleccionar exactament el rang de dades}.
+  \item En tots dos casos el resultat és el mateix. La \texttt{SUMA} se salta les
+        cel·les buides i els textos, i la \texttt{MITJANA} i el \texttt{COMPTA} també.
+        Tot i això, val més que el rang agafi \textbf{només les dades}: si el títol fos
+        un nombre (per exemple, un any), també hi entraria.
   \item \texttt{=MITJANA(A2:A6)}$=6$. Coincideix amb el càlcul a mà de la sessió 4.
   \item Resposta oberta. Avantatge: estalvia molta feina i, si canvies una dada, tot
         es recalcula sol; és imprescindible amb llistes llargues. Perill: si t'hi
